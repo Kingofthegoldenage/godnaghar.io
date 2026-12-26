@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Godna Ghar tattoo generator</title>
+<meta name="claude:search" content="A generative tattoo studio drawing on Indian ornament. Type a word and it draws an original design in one of twelve styles, from Bengali alpona, owl, fish, Bankura horse, Bishnupur temple and Pala lotus to mandala, kolam, godna, paisley, peacock and armband, then try it on an arm, hand or back, adjust ink, size and line weight, and save a stencil. Hot pink, marigold and peacock teal, with a cusped arch window. Also: mehndi pattern maker, desi tattoo flash sheet, tattoo preview.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Galada&family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">Godna Ghar<span lang="hi">गोदना घर</span></div>
+<nav><a href="#flash">Flash sheet</a><a href="#bengal">Bengal</a><a href="#styles-guide">All India</a><a href="#needle">Before the needle</a></nav></header>
+
+<main>
+<section id="studio" class="band">
+<div id="top"><h1>Type a word, get a tattoo</h1><p>Every word draws its own design, and the same word always draws it again. Drag the tattoo to place it.</p></div>
+<div id="view">
+<div id="stage" tabindex="0" role="application" aria-label="Tattoo preview. Drag, or use the arrow keys, to move the tattoo."><svg id="body" viewBox="0 0 600 720" aria-hidden="true"></svg><canvas id="ink"></canvas><svg id="arch" viewBox="0 0 600 720" aria-hidden="true"></svg></div>
+<div class="row" id="places" role="group" aria-label="Where to show it"></div>
+</div>
+<div id="ctl">
+<div><label for="word">Your word</label><div class="word"><input id="word" maxlength="40" autocomplete="off" spellcheck="false"><button class="go" id="shuffle">Surprise me</button><button id="undo">Undo</button></div></div>
+<div><div class="row" id="regions" role="group" aria-label="Region"><button data-v="bengal">Bengal</button><button data-v="india">Across India</button></div><div id="styles" role="group" aria-label="Style"></div></div>
+<div class="sl">
+<div><label for="count" id="countL">Petals</label><input type="range" id="count" min="1" max="10"></div>
+<div><label for="detail">Detail</label><input type="range" id="detail" min="1" max="5"></div>
+<div><label for="weight">Line weight</label><input type="range" id="weight" min="5" max="22"></div>
+<div><label for="size">Size</label><input type="range" id="size" min="40" max="160"></div>
+<div><label for="rot">Turn</label><input type="range" id="rot" min="-180" max="180"></div>
+</div>
+<div class="duo"><div><span class="lab">Ink</span><div class="row" id="inks" role="group" aria-label="Ink"></div></div>
+<div><span class="lab">Skin</span><div class="row" id="skins" role="group" aria-label="Skin tone"></div></div></div>
+<div><div class="row"><button class="go" id="keep">Keep this one</button><button id="png" hidden>Save PNG</button><button id="svg" hidden>Save stencil SVG</button><button id="copy">Copy SVG</button></div><p id="msg" role="status"></p></div>
+</div>
+</section>
+
+<section id="flash" class="band gold">
+<div class="head"><div><h2>Flash sheet</h2><p>Twelve fresh designs. Pick one to try it on above.</p></div><button class="dark" id="fresh">Draw a new sheet</button></div>
+<div class="sheet" id="sheet"></div>
+<div id="kept" hidden><h3>Your kept designs</h3><div class="sheet" id="keptS"></div></div>
+</section>
+
+<section id="bengal" class="band lal">
+<h2>From Bengal <span lang="bn">বাংলা</span></h2>
+<p>Six styles from West Bengal’s homes, potters and temples, reaching back to the stone carving of the Pala kings.</p>
+<div class="trad" id="tradB"></div>
+</section>
+
+<section id="styles-guide" class="band teal">
+<h2>From across India</h2>
+<div class="trad" id="trad"></div>
+</section>
+
+<section id="needle" class="band soft">
+<h2>Before the needle</h2>
+<div class="tips">
+<div><b>Go bigger</b><p>Ink spreads under the skin over the years. If gaps look tight in the stencil, lower the detail or raise the size, and let your artist decide the final spacing.</p></div>
+<div><b>Redraw it</b><p>Use the SVG as a starting stencil. A good artist will adjust it to your muscle, bone and skin before anything is permanent.</p></div>
+<div><b>Clean kit</b><p>Look for a licensed studio, a sealed single-use needle opened in front of you, and fresh ink caps.</p></div>
+<div><b>Try mehndi</b><p>Wear the design in natural henna first. Avoid “black henna”, which can contain PPD, a hair dye chemical that can blister and scar skin.</p></div>
+</div>
+</section>
+</main>
+<footer class="band"><div class="brand">Godna Ghar</div><p>Patterns are drawn by code and inspired by Indian ornament. They are not copies of any community’s own marks, which carry meanings that belong to the people who wear them.</p></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
